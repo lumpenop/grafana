@@ -7,21 +7,21 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/grafana/grafana-plugin-sdk-go/v3/apiclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/resource"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/resourceclient"
 )
 
 type StarsClient struct {
-	client *apiclient.TypedClient[*Stars, *StarsList]
+	client *resourceclient.TypedClient[*Stars, *StarsList]
 }
 
 func NewStarsClient(client resource.Client) *StarsClient {
 	return &StarsClient{
-		client: apiclient.NewTypedClient[*Stars, *StarsList](client, StarsKind()),
+		client: resourceclient.NewTypedClient[*Stars, *StarsList](client, StarsKind()),
 	}
 }
 
-func NewStarsClientFromRegistry(registry *apiclient.ClientRegistry) (*StarsClient, error) {
+func NewStarsClientFromRegistry(registry *resourceclient.ClientRegistry) (*StarsClient, error) {
 	c, err := registry.ClientFor(StarsKind())
 	if err != nil {
 		return nil, err

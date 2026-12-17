@@ -3,21 +3,21 @@ package v1
 import (
 	"context"
 
-	"github.com/grafana/grafana-plugin-sdk-go/v3/apiclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/resource"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/resourceclient"
 )
 
 type PreferencesClient struct {
-	client *apiclient.TypedClient[*Preferences, *PreferencesList]
+	client *resourceclient.TypedClient[*Preferences, *PreferencesList]
 }
 
 func NewPreferencesClient(client resource.Client) *PreferencesClient {
 	return &PreferencesClient{
-		client: apiclient.NewTypedClient[*Preferences, *PreferencesList](client, PreferencesKind()),
+		client: resourceclient.NewTypedClient[*Preferences, *PreferencesList](client, PreferencesKind()),
 	}
 }
 
-func NewPreferencesClientFromRegistry(registry *apiclient.ClientRegistry) (*PreferencesClient, error) {
+func NewPreferencesClientFromRegistry(registry *resourceclient.ClientRegistry) (*PreferencesClient, error) {
 	c, err := registry.ClientFor(PreferencesKind())
 	if err != nil {
 		return nil, err

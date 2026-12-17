@@ -16,11 +16,11 @@ import (
 	"github.com/grafana/grafana-app-sdk/app"
 	"github.com/grafana/grafana-app-sdk/k8s"
 	"github.com/grafana/grafana-app-sdk/logging"
-	"github.com/grafana/grafana-plugin-sdk-go/v3/apiclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/auth"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/grafanaclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/plugin"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/plugin/grpcplugin"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/resourceclient"
 	collectionsapp "github.com/grafana/grafana/apps/collections/pkg/app"
 	collectionsmanifest "github.com/grafana/grafana/apps/collections/pkg/v3apis/manifestdata"
 	preferencesapp "github.com/grafana/grafana/apps/preferences/pkg/app"
@@ -107,7 +107,7 @@ func v3CoreApps(cfg *setting.Cfg) []appadapter.V3App {
 		{Manifest: collectionsmanifest.LocalManifest(), Handlers: collectionsapp.New},
 		// preferences validates preferences and merges the caller's over the
 		// configured defaults.
-		{Manifest: preferencesmanifest.LocalManifest(), Handlers: func(api apiclient.APIClient) (plugin.Handlers, error) {
+		{Manifest: preferencesmanifest.LocalManifest(), Handlers: func(api resourceclient.APIClient) (plugin.Handlers, error) {
 			config, err := preferencesConfig(cfg)
 			if err != nil {
 				return plugin.Handlers{}, err

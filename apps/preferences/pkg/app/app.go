@@ -7,8 +7,8 @@ package app
 import (
 	"fmt"
 
-	"github.com/grafana/grafana-plugin-sdk-go/v3/apiclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/plugin"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/resourceclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/routes"
 
 	v1 "github.com/grafana/grafana/apps/preferences/pkg/v3apis/preferences/v1"
@@ -18,13 +18,13 @@ import (
 // caller of each request. Without it the merged route answers that the API
 // server is unavailable. A nil config leaves the app without defaults, and it
 // accepts any theme.
-func New(api apiclient.APIClient, config *Config) (plugin.Handlers, error) {
+func New(api resourceclient.APIClient, config *Config) (plugin.Handlers, error) {
 	if config == nil {
 		config = &Config{}
 	}
 	merged := &mergedRoute{config: config}
 	if api != nil {
-		client, err := v1.NewPreferencesClientFromRegistry(apiclient.NewClientRegistry(api, apiclient.DefaultClientConfig()))
+		client, err := v1.NewPreferencesClientFromRegistry(resourceclient.NewClientRegistry(api, resourceclient.DefaultClientConfig()))
 		if err != nil {
 			return plugin.Handlers{}, fmt.Errorf("creating the preferences client: %w", err)
 		}

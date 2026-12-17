@@ -29,9 +29,9 @@ import (
 
 	"github.com/grafana/grafana-plugin-sdk-go/v3/auth"
 	pluginproto "github.com/grafana/grafana-plugin-sdk-go/v3/genproto/v3/plugin"
-	v3plugin "github.com/grafana/grafana-plugin-sdk-go/v3/plugin"
+	sdkplugin "github.com/grafana/grafana-plugin-sdk-go/v3/plugin"
 	v3grpcplugin "github.com/grafana/grafana-plugin-sdk-go/v3/plugin/grpcplugin"
-	"github.com/grafana/grafana/pkg/plugins/backendplugin/v3/httpadapter"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/routes"
 
 	customv0alpha1 "github.com/grafana/grafana/apps/custom/pkg/apis/custom/v0alpha1"
 	"github.com/grafana/grafana/apps/custom/pkg/manifests"
@@ -301,10 +301,10 @@ func (p *fakeDelegatePlugin) AdmissionReview(_ context.Context, req *pluginproto
 }
 
 func (p *fakeDelegatePlugin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	info, _ := httpadapter.RouteInfoFromContext(r.Context())
-	p.record(r.Method + " " + info.Path)
+	req := routes.RequestFromContext(r.Context())
+	p.record(r.Method + " " + req.GetPath())
 	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(map[string]string{"plugin": delegatePluginID, "namespace": info.Namespace})
+	_ = json.NewEncoder(w).Encode(map[string]string{"plugin": delegatePluginID, "namespace": req.GetNamespace()})
 }
 
 // delegateBackend is the fake plugin's backend as the plugin registry holds
@@ -322,9 +322,9 @@ func (b delegateBackend) ClientV3(context.Context) (v3grpcplugin.Client, bool) {
 // registry, served over gRPC in this process.
 func registerDelegatePlugin(t *testing.T, helper *apis.K8sTestHelper, plugin *fakeDelegatePlugin) {
 	t.Helper()
-	client, stop, err := v3grpcplugin.NewInProcessClient(v3plugin.Handlers{
+	client, stop, err := v3grpcplugin.NewInProcessClient(sdkplugin.Handlers{
 		Admission:    plugin,
-		RouteHandler: httpadapter.NewServer(plugin),
+		RouteHandler: routes.NewRouteHandler(plugin),
 	}, v3grpcplugin.ServiceOptions{
 		// Grafana signs no tokens for it: the test configures its own signing keys.
 		Authentication: auth.Settings{InsecureSkipAuthentication: true},

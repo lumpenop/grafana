@@ -3,22 +3,22 @@ package v1
 import (
 	"context"
 
-	"github.com/grafana/grafana-plugin-sdk-go/v3/apiclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/resource"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/resourceclient"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 type PlaylistClient struct {
-	client *apiclient.TypedClient[*Playlist, *PlaylistList]
+	client *resourceclient.TypedClient[*Playlist, *PlaylistList]
 }
 
 func NewPlaylistClient(client resource.Client) *PlaylistClient {
 	return &PlaylistClient{
-		client: apiclient.NewTypedClient[*Playlist, *PlaylistList](client, PlaylistKind()),
+		client: resourceclient.NewTypedClient[*Playlist, *PlaylistList](client, PlaylistKind()),
 	}
 }
 
-func NewPlaylistClientFromRegistry(registry *apiclient.ClientRegistry) (*PlaylistClient, error) {
+func NewPlaylistClientFromRegistry(registry *resourceclient.ClientRegistry) (*PlaylistClient, error) {
 	c, err := registry.ClientFor(PlaylistKind())
 	if err != nil {
 		return nil, err

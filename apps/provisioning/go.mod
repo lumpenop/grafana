@@ -7,7 +7,7 @@ require (
 	github.com/fsnotify/fsnotify v1.10.1
 	github.com/golang-jwt/jwt/v4 v4.5.2
 	github.com/google/go-github/v82 v82.0.0
-	github.com/grafana/authlib v0.0.0-20261211011153-4b874a68d322
+	github.com/grafana/authlib v0.0.0-20261215163247-eb72f3808904
 	github.com/grafana/authlib/types v0.0.0-20261211011153-4b874a68d322
 	github.com/grafana/grafana-app-sdk v0.66.0
 	github.com/grafana/grafana-app-sdk/logging v0.66.0
@@ -48,7 +48,7 @@ require (
 	github.com/evanphx/json-patch v5.9.11+incompatible // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect
 	github.com/fxamacker/cbor/v2 v2.9.6 // indirect
-	github.com/getkin/kin-openapi v0.153.0 // indirect
+	github.com/getkin/kin-openapi v0.154.0 // indirect
 	github.com/go-jose/go-jose/v4 v4.1.9 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect

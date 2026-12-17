@@ -3,22 +3,22 @@ package v1alpha1
 import (
 	"context"
 
-	"github.com/grafana/grafana-plugin-sdk-go/v3/apiclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/resource"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/resourceclient"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 type LogsDrilldownDefaultsClient struct {
-	client *apiclient.TypedClient[*LogsDrilldownDefaults, *LogsDrilldownDefaultsList]
+	client *resourceclient.TypedClient[*LogsDrilldownDefaults, *LogsDrilldownDefaultsList]
 }
 
 func NewLogsDrilldownDefaultsClient(client resource.Client) *LogsDrilldownDefaultsClient {
 	return &LogsDrilldownDefaultsClient{
-		client: apiclient.NewTypedClient[*LogsDrilldownDefaults, *LogsDrilldownDefaultsList](client, LogsDrilldownDefaultsKind()),
+		client: resourceclient.NewTypedClient[*LogsDrilldownDefaults, *LogsDrilldownDefaultsList](client, LogsDrilldownDefaultsKind()),
 	}
 }
 
-func NewLogsDrilldownDefaultsClientFromRegistry(registry *apiclient.ClientRegistry) (*LogsDrilldownDefaultsClient, error) {
+func NewLogsDrilldownDefaultsClientFromRegistry(registry *resourceclient.ClientRegistry) (*LogsDrilldownDefaultsClient, error) {
 	c, err := registry.ClientFor(LogsDrilldownDefaultsKind())
 	if err != nil {
 		return nil, err

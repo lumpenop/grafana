@@ -3,9 +3,9 @@ package appadapter
 import (
 	"github.com/grafana/grafana-app-sdk/app"
 	"github.com/grafana/grafana-app-sdk/resource"
-	"github.com/grafana/grafana-plugin-sdk-go/v3/apiclient"
 	sdkapp "github.com/grafana/grafana-plugin-sdk-go/v3/app"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/plugin"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/resourceclient"
 )
 
 // V3App is an app written with grafana-plugin-sdk-go/v3 handlers.
@@ -16,7 +16,7 @@ type V3App struct {
 	// Handlers returns the app's handlers, which call Grafana's API with api.
 	// api is nil when the app has no API to call. A nil Handlers serves the
 	// app from its manifest alone.
-	Handlers func(api apiclient.APIClient) (plugin.Handlers, error)
+	Handlers func(api resourceclient.APIClient) (plugin.Handlers, error)
 }
 
 // V3Installer is an app installer whose app is a V3App. The router serves its
@@ -49,7 +49,7 @@ func (p *provider) NewApp(cfg app.Config) (app.App, error) {
 	if p.v3.Handlers == nil {
 		return NewApp(plugin.Handlers{}, p.kinds), nil
 	}
-	var api apiclient.APIClient
+	var api resourceclient.APIClient
 	if cfg.KubeConfig.Host != "" {
 		var err error
 		if api, err = APIClientFor(cfg.KubeConfig); err != nil {

@@ -18,9 +18,9 @@ import (
 	"github.com/grafana/grafana-app-sdk/app"
 	"github.com/grafana/grafana-app-sdk/health"
 	"github.com/grafana/grafana-app-sdk/resource"
-	"github.com/grafana/grafana-plugin-sdk-go/v3/apiclient"
 	pluginproto "github.com/grafana/grafana-plugin-sdk-go/v3/genproto/v3/plugin"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/plugin"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/resourceclient"
 )
 
 // NewApp serves handlers written with grafana-plugin-sdk-go/v3 as an app-sdk
@@ -287,10 +287,10 @@ func (noRunner) Run(ctx context.Context) error {
 // APIClientFor returns a client for Grafana's API that calls it with
 // kubeConfig, the configuration the embedded API server gives an app. The
 // router gives the same handlers a client that acts as the caller instead.
-func APIClientFor(kubeConfig rest.Config) (apiclient.APIClient, error) {
+func APIClientFor(kubeConfig rest.Config) (resourceclient.APIClient, error) {
 	httpClient, err := rest.HTTPClientFor(&kubeConfig)
 	if err != nil {
 		return nil, err
 	}
-	return apiclient.NewHTTPAPIClient(kubeConfig.Host, httpClient)
+	return resourceclient.NewHTTPAPIClient(kubeConfig.Host, httpClient)
 }

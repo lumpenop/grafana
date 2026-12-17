@@ -3,21 +3,21 @@ package v0alpha1
 import (
 	"context"
 
-	"github.com/grafana/grafana-plugin-sdk-go/v3/apiclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/resource"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/resourceclient"
 )
 
 type UserStorageClient struct {
-	client *apiclient.TypedClient[*UserStorage, *UserStorageList]
+	client *resourceclient.TypedClient[*UserStorage, *UserStorageList]
 }
 
 func NewUserStorageClient(client resource.Client) *UserStorageClient {
 	return &UserStorageClient{
-		client: apiclient.NewTypedClient[*UserStorage, *UserStorageList](client, UserStorageKind()),
+		client: resourceclient.NewTypedClient[*UserStorage, *UserStorageList](client, UserStorageKind()),
 	}
 }
 
-func NewUserStorageClientFromRegistry(registry *apiclient.ClientRegistry) (*UserStorageClient, error) {
+func NewUserStorageClientFromRegistry(registry *resourceclient.ClientRegistry) (*UserStorageClient, error) {
 	c, err := registry.ClientFor(UserStorageKind())
 	if err != nil {
 		return nil, err

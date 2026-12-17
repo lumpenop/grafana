@@ -6,8 +6,8 @@ package app
 import (
 	"fmt"
 
-	"github.com/grafana/grafana-plugin-sdk-go/v3/apiclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/plugin"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/resourceclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/routes"
 
 	"github.com/grafana/grafana/apps/collections/pkg/v3apis/collections/v1alpha1"
@@ -16,10 +16,10 @@ import (
 // New returns the collections app's handlers. api calls Grafana's API as the
 // caller of each request. Without it the update route answers that the API
 // server is unavailable.
-func New(api apiclient.APIClient) (plugin.Handlers, error) {
+func New(api resourceclient.APIClient) (plugin.Handlers, error) {
 	r := &starsRoutes{}
 	if api != nil {
-		client, err := v1alpha1.NewStarsClientFromRegistry(apiclient.NewClientRegistry(api, apiclient.DefaultClientConfig()))
+		client, err := v1alpha1.NewStarsClientFromRegistry(resourceclient.NewClientRegistry(api, resourceclient.DefaultClientConfig()))
 		if err != nil {
 			return plugin.Handlers{}, fmt.Errorf("creating the stars client: %w", err)
 		}

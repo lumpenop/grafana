@@ -3,22 +3,22 @@ package v1beta1
 import (
 	"context"
 
-	"github.com/grafana/grafana-plugin-sdk-go/v3/apiclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/resource"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/resourceclient"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 type LogsDrilldownDefaultColumnsClient struct {
-	client *apiclient.TypedClient[*LogsDrilldownDefaultColumns, *LogsDrilldownDefaultColumnsList]
+	client *resourceclient.TypedClient[*LogsDrilldownDefaultColumns, *LogsDrilldownDefaultColumnsList]
 }
 
 func NewLogsDrilldownDefaultColumnsClient(client resource.Client) *LogsDrilldownDefaultColumnsClient {
 	return &LogsDrilldownDefaultColumnsClient{
-		client: apiclient.NewTypedClient[*LogsDrilldownDefaultColumns, *LogsDrilldownDefaultColumnsList](client, LogsDrilldownDefaultColumnsKind()),
+		client: resourceclient.NewTypedClient[*LogsDrilldownDefaultColumns, *LogsDrilldownDefaultColumnsList](client, LogsDrilldownDefaultColumnsKind()),
 	}
 }
 
-func NewLogsDrilldownDefaultColumnsClientFromRegistry(registry *apiclient.ClientRegistry) (*LogsDrilldownDefaultColumnsClient, error) {
+func NewLogsDrilldownDefaultColumnsClientFromRegistry(registry *resourceclient.ClientRegistry) (*LogsDrilldownDefaultColumnsClient, error) {
 	c, err := registry.ClientFor(LogsDrilldownDefaultColumnsKind())
 	if err != nil {
 		return nil, err

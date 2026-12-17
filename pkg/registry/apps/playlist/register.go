@@ -12,8 +12,8 @@ import (
 
 	"github.com/grafana/grafana-app-sdk/app"
 	"github.com/grafana/grafana-app-sdk/resource"
-	"github.com/grafana/grafana-plugin-sdk-go/v3/apiclient"
 	"github.com/grafana/grafana-plugin-sdk-go/v3/plugin"
+	"github.com/grafana/grafana-plugin-sdk-go/v3/resourceclient"
 
 	"github.com/grafana/grafana/apps/playlist/pkg/apis/manifestdata"
 	playlistv0alpha1 "github.com/grafana/grafana/apps/playlist/pkg/apis/playlist/v0alpha1"
@@ -88,7 +88,7 @@ func NewProvider() app.Provider {
 func v3App() appadapter.V3App {
 	return appadapter.V3App{
 		Manifest: v3manifestdata.LocalManifest(),
-		Handlers: func(apiclient.APIClient) (plugin.Handlers, error) { return playlistapp.New(), nil },
+		Handlers: func(resourceclient.APIClient) (plugin.Handlers, error) { return playlistapp.New(), nil },
 	}
 }
 
